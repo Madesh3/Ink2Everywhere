@@ -7,6 +7,7 @@ import { toast } from "@/hooks/use-toast";
 import { EventCard } from "./EventCard";
 import { parseTextToEvents } from "@/utils/nlp";
 import Tesseract from "tesseract.js";
+import { runShortcutWithText } from "@/utils/shortcuts";
 
 export const CaptureToCalendar = () => {
   const [file, setFile] = useState<File | null>(null);
@@ -81,7 +82,16 @@ export const CaptureToCalendar = () => {
             </div>
           )}
         </CardContent>
-        <CardFooter className="justify-end">
+        <CardFooter className="flex gap-2 justify-end">
+          {ocrText && (
+            <Button
+              variant="secondary"
+              onClick={() => runShortcutWithText(ocrText.trim())}
+              disabled={loading || !ocrText.trim()}
+            >
+              Send to Reminders
+            </Button>
+          )}
           {file && (
             <Button variant="outline" onClick={() => handleFile(file)} disabled={loading}>
               {loading ? "Rescanning…" : "Rescan"}

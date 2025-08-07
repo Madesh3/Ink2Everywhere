@@ -4,6 +4,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { parseTextToEvents } from "@/utils/nlp";
 import { EventCard } from "./EventCard";
+import { runShortcutWithText } from "@/utils/shortcuts";
 
 export const ChatCalendarInput = () => {
   const [input, setInput] = useState("");
@@ -32,6 +33,13 @@ export const ChatCalendarInput = () => {
             disabled={!input.trim()}
           >
             Parse & suggest events
+          </Button>
+          <Button
+            variant="secondary"
+            onClick={() => runShortcutWithText(input.trim())}
+            disabled={!input.trim()}
+          >
+            Send to Reminders
           </Button>
           <Button variant="ghost" onClick={() => { setInput(""); setSubmitted(""); }}>
             Clear
