@@ -6,6 +6,7 @@ import { Separator } from "@/components/ui/separator";
 import { toast } from "@/hooks/use-toast";
 import { EventCard } from "./EventCard";
 import { parseTextToEvents } from "@/utils/nlp";
+import { parseTextToTodos, addTodosFromCapture } from "@/utils/todoParser";
 import Tesseract from "tesseract.js";
 import { runShortcutWithText } from "@/utils/shortcuts";
 
@@ -53,6 +54,16 @@ export const CaptureToCalendar = () => {
     return deduped;
   }, [ocrText]);
 
+  const todoItems = useMemo(() => {
+    if (!ocrText) return [];
+    return parseTextToTodos(ocrText);
+  }, [ocrText]);
+
+  const handleAddToTodoList = () => {
+    addTodosFromCapture(todoItems);
+    toast({ title: "Added to to-do list", description: `${todoItems.length} tasks added.` });
+  };
+
   return (
     <div className="grid gap-6">
       <Card>
@@ -83,6 +94,14 @@ export const CaptureToCalendar = () => {
           )}
         </CardContent>
         <CardFooter className="flex gap-2 justify-end">
+          {todoItems.length > 0 && (
+            <Button
+              onClick={handleAddToTodoList}
+              disabled={loading}
+            >
+              Add to To-do List
+            </Button>
+          )}
           {ocrText && (
             <Button
               variant="secondary"

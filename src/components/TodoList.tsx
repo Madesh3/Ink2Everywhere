@@ -17,15 +17,34 @@ export const TodoList = () => {
 
   // Load todos from localStorage on mount
   useEffect(() => {
-    const saved = localStorage.getItem("todos");
-    if (saved) {
-      try {
-        setTodos(JSON.parse(saved));
-      } catch {
-        // If parsing fails, start with empty array
-        setTodos([]);
+    const loadTodos = () => {
+      const saved = localStorage.getItem("todos");
+      if (saved) {
+        try {
+          setTodos(JSON.parse(saved));
+        } catch {
+          // If parsing fails, start with empty array
+          setTodos([]);
+        }
       }
-    }
+    };
+
+    loadTodos();
+
+    // Listen for storage events (from photo capture)
+    const handleStorageChange = (e: StorageEvent) => {
+      if (e.key === 'todos' && e.newValue) {
+        try {
+          setTodos(JSON.parse(e.newValue));
+        } catch {
+          // If parsing fails, reload from storage
+          loadTodos();
+        }
+      }
+    };
+
+    window.addEventListener('storage', handleStorageChange);
+    return () => window.removeEventListener('storage', handleStorageChange);
   }, []);
 
   // Save todos to localStorage whenever todos change
