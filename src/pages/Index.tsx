@@ -51,6 +51,15 @@ const Index = () => {
           </TabsContent>
         </Tabs>
       </main>
+      
+      <footer className="mt-16 pb-8 text-center">
+        <p className="text-sm text-muted-foreground">
+          made by{" "}
+          <span className="font-medium text-orange-500">
+            The Half orange project 🍊
+          </span>
+        </p>
+      </footer>
     </div>
   );
 };
