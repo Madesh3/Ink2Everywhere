@@ -3,6 +3,7 @@ import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
 import { ChatCalendarInput } from "@/components/ChatCalendarInput";
 import { CaptureToCalendar } from "@/components/CaptureToCalendar";
+import { TodoList } from "@/components/TodoList";
 
 const Index = () => {
   return (
@@ -24,9 +25,10 @@ const Index = () => {
 
       <main className="container pb-16">
         <Tabs defaultValue="chat" className="mx-auto max-w-4xl">
-          <TabsList className="grid w-full grid-cols-2">
+          <TabsList className="grid w-full grid-cols-3">
             <TabsTrigger value="chat" id="chat">Chat input</TabsTrigger>
             <TabsTrigger value="capture" id="capture">Photo capture</TabsTrigger>
+            <TabsTrigger value="todos" id="todos">To-do List</TabsTrigger>
           </TabsList>
           <Separator className="my-6" />
           <TabsContent value="chat">
@@ -39,6 +41,12 @@ const Index = () => {
             <section aria-labelledby="capture-title">
               <h2 id="capture-title" className="sr-only">Capture handwritten notes to calendar</h2>
               <CaptureToCalendar />
+            </section>
+          </TabsContent>
+          <TabsContent value="todos">
+            <section aria-labelledby="todos-title">
+              <h2 id="todos-title" className="sr-only">To-do list</h2>
+              <TodoList />
             </section>
           </TabsContent>
         </Tabs>
