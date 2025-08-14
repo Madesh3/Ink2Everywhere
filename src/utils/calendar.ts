@@ -37,7 +37,7 @@ export function buildICS(event: CalendarEvent) {
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Ink to Calendar//EN",
+    "PRODID:-//Ink to Everywhere//EN",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     "BEGIN:VEVENT",

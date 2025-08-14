@@ -10,7 +10,7 @@ const Index = () => {
     <div className="min-h-screen bg-gradient-to-b from-accent/20 to-background">
       <header className="container py-12">
         <div className="mx-auto max-w-3xl text-center space-y-4">
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Ink to Calendar — Smart OCR + Natural Input</h1>
+          <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Ink to Everywhere — From Paper to Plans</h1>
           <p className="text-lg text-muted-foreground">Snap your handwritten notes or just type a sentence. We’ll detect dates, times, and create events ready for Google or Apple Calendar.</p>
           <div className="flex items-center justify-center gap-3">
             <a href="#chat">

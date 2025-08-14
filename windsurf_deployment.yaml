@@ -1,0 +1,6 @@
+# Windsurf Deploys Configuration (Beta)
+# This is an auto-generated file used to store your app deployment configuration. Do not modify.
+# The ID of the project (different from project name) on the provider's system. This is populated as a way to update existing deployments.
+project_id: 5910359a-2bab-4398-9ec4-79b67e6c40c1
+# The framework of the web application (examples: nextjs, react, vue, etc.)
+framework: nextjs
